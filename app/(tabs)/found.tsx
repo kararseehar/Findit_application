@@ -20,11 +20,11 @@ export default function Found() {
 
   return (
     <View style={styles.container}>
-      {/* Search Heading Centered */}
       <Text style={styles.header}>Search</Text>
       
       <TextInput
         placeholder="Type item name here..."
+        placeholderTextColor="#000" // Updated
         style={styles.searchBar}
         onChangeText={setSearch}
       />
@@ -34,7 +34,6 @@ export default function Found() {
         keyExtractor={(item: any) => item.id}
         renderItem={({ item }) => <ItemCard item={item} refresh={load} />}
         showsVerticalScrollIndicator={false}
-        // Niche extra space dene ke liye paddingBottom:
         contentContainerStyle={styles.scrollContent}
       />
     </View>
@@ -42,29 +41,17 @@ export default function Found() {
 }
 
 const styles = StyleSheet.create({
-  container: { 
-    flex: 1, 
-    paddingHorizontal: 20, 
-    paddingTop: 60, 
-    backgroundColor: '#F5F7FB' 
-  },
-  header: { 
-    fontSize: 28, 
-    fontWeight: 'bold', 
-    color: '#0077FF', 
-    marginBottom: 15,
-    textAlign: 'center' 
-  },
+  container: { flex: 1, paddingHorizontal: 20, paddingTop: 60, backgroundColor: '#F5F7FB' },
+  header: { fontSize: 28, fontWeight: 'bold', color: '#0077FF', marginBottom: 15, textAlign: 'center' },
   searchBar: { 
     borderWidth: 1, 
-    borderColor: '#ddd',
+    borderColor: '#bbb',
     padding: 15, 
     borderRadius: 12, 
     backgroundColor: '#fff',
     marginBottom: 20,
-    elevation: 2
+    elevation: 2,
+    color: '#000' // Added
   },
-  scrollContent: {
-    paddingBottom: 150, // <--- Ye property niche blank space degi
-  }
+  scrollContent: { paddingBottom: 150 }
 });

@@ -1,4 +1,4 @@
-// Yeh code aapki us file mein jayega jahan Tabs define hain (e.g., app/(tabs)/_layout.tsx)
+// app/(tabs)/_layout.tsx
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 
@@ -9,15 +9,15 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: '#0077FF',
         tabBarStyle: {
-          position: 'absolute', // Floating effect ke liye
-          bottom: 20,           // Niche se 20px upar kar diya
+          position: 'absolute',
+          bottom: 20,
           left: 20,
           right: 20,
-          elevation: 5,         // Shadow ke liye
+          elevation: 5,
           backgroundColor: '#ffffff',
-          borderRadius: 15,     // Corners round kar diye
-          height: 70,           // Height thodi barha di taake icons clear hon
-          paddingBottom: 10,    // Icons ko thoda center karne ke liye
+          borderRadius: 15,
+          height: 70,
+          paddingBottom: 10,
           shadowColor: '#000',
           shadowOpacity: 0.1,
           shadowRadius: 10,
@@ -50,6 +50,21 @@ export default function TabLayout() {
         options={{
           title: 'All',
           tabBarIcon: ({ color }) => <Ionicons name="list" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="about"
+        options={{
+          title: 'About',
+          tabBarIcon: ({ color }) => <Ionicons name="information-circle" size={24} color={color} />,
+        }}
+      />
+      {/* Contact Screen Tab yahan add kiya gaya hai */}
+      <Tabs.Screen
+        name="contact"
+        options={{
+          title: 'Contact',
+          tabBarIcon: ({ color }) => <Ionicons name="call" size={24} color={color} />,
         }}
       />
     </Tabs>
